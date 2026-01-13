@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perjalanan Kisah Cinta</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --rose:#f4c2c2;
+  --blush:#f7d9d0;
+  --cream:#fffaf3;
+  --gold:#d6b36a;
+  --brown:#5a2a2a;
+  --dusty:#e7b7b7;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  background:linear-gradient(135deg,var(--rose),var(--blush),var(--cream));
+  font-family:'Poppins',sans-serif;
+  color:var(--brown);
+}
+
+.page{
+  position:absolute;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  opacity:0;
+  transform:translateX(40px);
+  transition:.8s ease;
+}
+
+.page.active{
+  opacity:1;
+  transform:none;
+  z-index:2;
+}
+
+.clock{
+  position:absolute;
+  top:24px;
+  font-size:14px;
+  font-weight:300;
+  color:var(--gold);
+}
+
+.bg-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.8rem,6vw,5rem);
+  opacity:.15;
+}
+
+.subtitle{
+  margin-top:10px;
+  font-size:14px;
+  letter-spacing:2px;
+}
+
+.menu{
+  display:flex;
+  margin-top:40px;
+}
+
+.menu button{
+  border:none;
+  padding:14px 34px;
+  margin:0 6px;
+  border-radius:40px;
+  background:var(--dusty);
+  cursor:pointer;
+  transition:.3s;
+}
+
+.menu button.middle{background:#e0a6a6}
+
+.menu button:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 18px rgba(255,182,193,.8);
+}
+
+h2{
+  font-family:'Playfair Display',serif;
+  font-size:36px;
+}
+
+.date{
+  margin:12px 0 28px;
+  color:#8b5a5a;
+}
+
+.counter{
+  font-size:16px;
+  line-height:1.8;
+}
+
+.nav-bottom{
+  position:absolute;
+  bottom:26px;
+  display:flex;
+  gap:14px;
+}
+
+.nav-bottom button{
+  padding:8px 22px;
+  border:none;
+  border-radius:30px;
+  background:rgba(255,255,255,.5);
+  cursor:pointer;
+  transition:.3s;
+}
+
+.nav-bottom button:hover{transform:scale(1.05)}
+
+.likes{list-style:none;margin-top:30px}
+.likes li{opacity:0;animation:fadeUp .8s forwards}
+.likes li:nth-child(1){animation-delay:.2s}
+.likes li:nth-child(2){animation-delay:.4s}
+.likes li:nth-child(3){animation-delay:.6s}
+.likes li:nth-child(4){animation-delay:.8s}
+.likes li:nth-child(5){animation-delay:1s}
+
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(-10px)}
+}
+
+#hearts{position:fixed;inset:0;pointer-events:none}
+.heart{position:absolute;animation:float 1.4s ease-out forwards}
+
+@keyframes float{
+  to{transform:translate(var(--x),var(--y));opacity:0}
+}
+
+@media(max-width:600px){
+  .menu{flex-direction:column}
+  .menu button{margin:6px 0}
+}
+</style>
+</head>
+
+<body>
+<div id="hearts"></div>
+
+<!-- HOME -->
+<section id="home" class="page active">
+  <div class="clock" id="clock"></div>
+  <h1 class="bg-title">PERJALANAN KISAH CINTA</h1>
+  <p class="subtitle">anisa maharani & hakan ismail afnan</p>
+
+  <div class="menu">
+    <button onclick="openPage('anisa',event)">Anisa</button>
+    <button class="middle" onclick="openPage('cinta',event)">Cinta Kita</button>
+    <button onclick="openPage('afnan',event)">Afnan</button>
+  </div>
+
+  <div class="nav-bottom">
+    <button onclick="window.close()">Keluar</button>
+  </div>
+</section>
+
+<!-- ANISA -->
+<section id="anisa" class="page">
+  <h2>Anisa Maharani</h2>
+  <p class="date">Rabu, 5 Juli 2006</p>
+  <div class="counter" id="anisaCounter"></div>
+
+  <div class="nav-bottom">
+    <button onclick="openPage('home',event)">Home</button>
+    <button onclick="window.close()">Keluar</button>
+  </div>
+</section>
+
+<!-- CINTA -->
+<section id="cinta" class="page">
+  <h2>Perjalanan Cinta</h2>
+  <p class="date">Sabtu, 30 Agustus 2025</p>
+  <div class="counter" id="cintaCounter"></div>
+
+  <div class="menu">
+    <button onclick="openPage('tentang',event)">Tentang Kita</button>
+  </div>
+
+  <div class="nav-bottom">
+    <button onclick="openPage('home',event)">Home</button>
+    <button onclick="window.close()">Keluar</button>
+  </div>
+</section>
+
+<!-- AFNAN -->
+<section id="afnan" class="page">
+  <h2>Hakan Ismail Afnan</h2>
+  <p class="date">Rabu, 23 Februari 2005</p>
+  <div class="counter" id="afnanCounter"></div>
+
+  <div class="nav-bottom">
+    <button onclick="openPage('home',event)">Home</button>
+    <button onclick="window.close()">Keluar</button>
+  </div>
+</section>
+
+<!-- TENTANG -->
+<section id="tentang" class="page">
+  <h2>Kita Sama-Sama Suka</h2>
+  <ul class="likes">
+    <li>saling suka</li>
+    <li>suka matcha</li>
+    <li>suka durian</li>
+    <li>suka cokelat</li>
+    <li>suka banget saling sayang</li>
+  </ul>
+
+  <div class="nav-bottom">
+    <button onclick="openPage('home',event)">Home</button>
+    <button onclick="openPage('cinta',event)">Kembali</button>
+    <button onclick="window.close()">Keluar</button>
+  </div>
+</section>
+
+<script>
+const pages=document.querySelectorAll('.page');
+
+function openPage(id,e){
+  heartEffect(e);
+  pages.forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function updateClock(){
+  const n=new Date();
+  clock.innerText=n.toLocaleDateString('id-ID',{
+    weekday:'long',day:'numeric',month:'long',year:'numeric'
+  })+' • '+n.toLocaleTimeString('id-ID');
+}
+setInterval(updateClock,1000);updateClock();
+
+function counter(id,start){
+  let diff=(new Date()-start)/1000;
+  const y=Math.floor(diff/31536000);diff%=31536000;
+  const m=Math.floor(diff/2592000);diff%=2592000;
+  const d=Math.floor(diff/86400);diff%=86400;
+  const h=Math.floor(diff/3600);diff%=3600;
+  const mi=Math.floor(diff/60);
+  const s=Math.floor(diff%60);
+  document.getElementById(id).innerHTML=
+  `${y} Tahun • ${m} Bulan • ${d} Hari<br>${h} Jam • ${mi} Menit • ${s} Detik`;
+}
+
+setInterval(()=>{
+  counter('anisaCounter',new Date('2006-07-05'));
+  counter('cintaCounter',new Date('2025-08-30'));
+  counter('afnanCounter',new Date('2005-02-23'));
+},1000);
+
+function heartEffect(e){
+  if(!e) return;
+  for(let i=0;i<10;i++){
+    const h=document.createElement('div');
+    h.className='heart';
+    h.textContent='❤';
+    h.style.left=e.clientX+'px';
+    h.style.top=e.clientY+'px';
+    h.style.color=['#ff9aa2','#f4acb7','#d6b36a','#e5989b'][Math.random()*4|0];
+    h.style.setProperty('--x',`${Math.random()*200-100}px`);
+    h.style.setProperty('--y',`${Math.random()*-200}px`);
+    hearts.appendChild(h);
+    setTimeout(()=>h.remove(),1400);
+  }
+}
+</script>
+</body>
+</html>
